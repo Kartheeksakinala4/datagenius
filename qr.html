@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Feedback | DataGenius</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #243447;
+  padding: 20px;
+}
+
+.container {
+  max-width: 520px;
+  margin: 20px auto;
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.07);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #1266a5;
+  margin-bottom: 10px;
+}
+
+.header p {
+  color: #687789;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.question {
+  margin-bottom: 25px;
+}
+
+.question h3 {
+  font-size: 16px;
+  margin-bottom: 13px;
+}
+
+.option {
+  display: block;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #dce3ec;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.option:has(input:checked) {
+  background: #eaf4fc;
+  border-color: #1675b9;
+}
+
+.option input {
+  margin-right: 9px;
+  accent-color: #1675b9;
+}
+
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dce3ec;
+  border-radius: 9px;
+  resize: vertical;
+  min-height: 90px;
+  font-family: inherit;
+}
+
+button {
+  width: 100%;
+  border: none;
+  padding: 15px;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit {
+  background: #1266a5;
+  color: white;
+}
+
+.google {
+  background: #188038;
+  color: white;
+  margin-top: 15px;
+}
+
+.hidden {
+  display: none;
+}
+
+.success {
+  text-align: center;
+  padding: 20px 0;
+}
+
+.success h2 {
+  color: #188038;
+  margin-bottom: 12px;
+}
+
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: #8995a3;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="logo">DataGenius</div>
+    <h2>We value your feedback!</h2>
+    <p>Your feedback helps us improve our service.</p>
+  </div>
+
+  <form id="feedbackForm">
+
+    <div class="question">
+      <h3>1. How was your overall experience?</h3>
+      <label class="option"><input type="radio" name="experience" value="Poor" required> Poor</label>
+      <label class="option"><input type="radio" name="experience" value="Fair"> Fair</label>
+      <label class="option"><input type="radio" name="experience" value="Average"> Average</label>
+      <label class="option"><input type="radio" name="experience" value="Good"> Good</label>
+      <label class="option"><input type="radio" name="experience" value="Excellent"> Excellent</label>
+    </div>
+
+    <div class="question">
+      <h3>2. How was our product quality?</h3>
+      <label class="option"><input type="radio" name="quality" value="Excellent quality" required> Excellent quality</label>
+      <label class="option"><input type="radio" name="quality" value="Fresh and delicious"> Fresh and delicious</label>
+      <label class="option"><input type="radio" name="quality" value="Good quality"> Good quality</label>
+      <label class="option"><input type="radio" name="quality" value="Needs improvement"> Needs improvement</label>
+    </div>
+
+    <div class="question">
+      <h3>3. How was our customer service?</h3>
+      <label class="option"><input type="radio" name="service" value="Very friendly and helpful" required> Very friendly and helpful</label>
+      <label class="option"><input type="radio" name="service" value="Good service"> Good service</label>
+      <label class="option"><input type="radio" name="service" value="Average service"> Average service</label>
+      <label class="option"><input type="radio" name="service" value="Needs improvement"> Needs improvement</label>
+    </div>
+
+    <div class="question">
+      <h3>4. How was your store experience?</h3>
+      <label class="option"><input type="checkbox" name="store" value="Clean and well maintained"> Clean and well maintained</label>
+      <label class="option"><input type="checkbox" name="store" value="Comfortable ambience"> Comfortable ambience</label>
+      <label class="option"><input type="checkbox" name="store" value="Quick service"> Quick service</label>
+      <label class="option"><input type="checkbox" name="store" value="Good value for money"> Good value for money</label>
+      <label class="option"><input type="checkbox" name="store" value="Needs improvement"> Needs improvement</label>
+    </div>
+
+    <div class="question">
+      <h3>5. Any suggestions for us?</h3>
+      <textarea id="suggestions" placeholder="Share your suggestions (optional)..."></textarea>
+    </div>
+
+    <button type="submit" class="submit">Submit Feedback</button>
+
+  </form>
+
+  <div id="successMessage" class="success hidden">
+    <h2>Thank you!</h2>
+    <p>Your feedback has been recorded in this session.</p>
+    <p style="margin-top:12px">Would you also like to share your honest experience on Google?</p>
+    <button class="google" onclick="openGoogleReview()">
+      Continue to Google Reviews
+    </button>
+  </div>
+
+  <div class="footer">
+    Powered by DataGenius | Customer Experience Platform
+  </div>
+
+</div>
+
+<script>
+
+// Replace with the bakery's actual Google review link.
+const GOOGLE_REVIEW_URL = "PASTE_GOOGLE_REVIEW_LINK_HERE";
+
+document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const form = new FormData(this);
+
+  const feedback = {
+    experience: form.get("experience"),
+    quality: form.get("quality"),
+    service: form.get("service"),
+    store: form.getAll("store"),
+    suggestions: document.getElementById("suggestions").value
+  };
+
+  console.log("Customer feedback:", feedback);
+
+  // Demo only: this does not save feedback to a server.
+  document.getElementById("feedbackForm").classList.add("hidden");
+  document.getElementById("successMessage").classList.remove("hidden");
+});
+
+function openGoogleReview() {
+  if (GOOGLE_REVIEW_URL === "PASTE_GOOGLE_REVIEW_LINK_HERE") {
+    alert("Please configure the bakery's Google Review URL.");
+    return;
+  }
+
+  window.location.href = GOOGLE_REVIEW_URL;
+}
+
+</script>
+
+</body>
+</html>
