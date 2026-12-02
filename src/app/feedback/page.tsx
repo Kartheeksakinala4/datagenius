@@ -1,78 +1,21 @@
+
 "use client";
 
 import React, { useState } from "react";
 
-const GOOGLE_REVIEW_URL = "PASTE_GOOGLE_REVIEW_LINK_HERE";
+const GOOGLE_REVIEW_URL = "PASTE_BAKERY_GOOGLE_REVIEW_LINK";
 
-export default function Feedback() {
+export default function FeedbackPage() {
   const [experience, setExperience] = useState("");
   const [quality, setQuality] = useState("");
   const [service, setService] = useState("");
   const [store, setStore] = useState<string[]>([]);
   const [suggestions, setSuggestions] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [review, setReview] = useState("");
+  const [step, setStep] = useState(1);
+  const [copied, setCopied] = useState(false);
 
-  const toggleStore = (value: string) => {
-    setStore((prev) =>
-      prev.includes(value)
-        ? prev.filter((item) => item !== value)
-        : [...prev, value]
-    );
-  };
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    const feedback = {
-      experience,
-      quality,
-      service,
-      store,
-      suggestions,
-      submittedAt: new Date().toISOString(),
-    };
-
-    // Demo only: replace with backend API integration.
-    console.log("Customer Feedback:", feedback);
-
-    setSubmitted(true);
-  };
-
-  const openGoogleReview = () => {
-    if (
-      GOOGLE_REVIEW_URL === "PASTE_GOOGLE_REVIEW_LINK_HERE"
-    ) {
-      alert("Please configure the Google Review URL.");
-      return;
-    }
-
-    window.location.href = GOOGLE_REVIEW_URL;
-  };
-
-  const radioOptions = (
-    name: string,
-    options: string[],
-    selected: string,
-    setter: (value: string) => void
-  ) => (
-    <div className="options">
-      {options.map((option) => (
-        <label className="option" key={option}>
-          <input
-            type="radio"
-            name={name}
-            value={option}
-            checked={selected === option}
-            onChange={() => setter(option)}
-            required
-          />
-          <span>{option}</span>
-        </label>
-      ))}
-    </div>
-  );
-
-  const checkboxOptions = [
+  const storeOptions = [
     "Clean and well maintained",
     "Comfortable ambience",
     "Quick service",
@@ -80,102 +23,179 @@ export default function Feedback() {
     "Needs improvement",
   ];
 
+  const toggleStore = (item: string) => {
+    setStore(prev =>
+      prev.includes(item)
+        ? prev.filter(x => x !== item)
+        : [...prev, item]
+    );
+  };
+
+  const generateReview = () => {
+    const parts = [
+      experience && `My overall experience was ${experience.toLowerCase()}.`,
+      quality && `The product quality was ${quality.toLowerCase()}.`,
+      service && `The customer service was ${service.toLowerCase()}.`,
+      store.length > 0 && `I particularly noticed ${store.join(", ").toLowerCase()}.`,
+      suggestions.trim()
+    ].filter(Boolean);
+
+    setReview(parts.join(" "));
+    setStep(2);
+  };
+
+  const copyReview = async () => {
+    await navigator.clipboard.writeText(review);
+    setCopied(true);
+  };
+
+  const openGoogle = () => {
+    if (
+      !GOOGLE_REVIEW_URL.startsWith("https://")
+    ) {
+      alert("https://www.google.com/search?q=srinikamarketingagency&oq=srinikamarketingagency&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQABjvBTIHCAIQABjvBTIKCAMQABiABBiiBDIKCAQQABiABBiiBDIHCAUQABjvBTIGCAYQRRg8MgYIBxBFGDzSAQg2MDgxajBqN6gCALACAA&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x3bcb9972202cd375:0x4c2aba44cb8de640,3,,,,");
+      return;
+    }
+
+    window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
+  };
+
   return (
     <main className="page">
-      <section className="feedback-card">
-        <header className="header">
+      <div className="card">
+
+        <header>
           <div className="logo">DataGenius</div>
-          <h1>We value your feedback!</h1>
-          <p>Your opinion helps us serve you better.</p>
+          <h1>We Value Your Feedback!</h1>
+          <p>Help us improve your experience.</p>
         </header>
 
-        {!submitted ? (
-          <form onSubmit={handleSubmit}>
+        {step === 1 && (
+          <form onSubmit={e => {
+            e.preventDefault();
+            generateReview();
+          }}>
 
-            <div className="question">
+            <section>
               <h3>1. How was your overall experience?</h3>
-              {radioOptions(
-                "experience",
-                ["Poor", "Fair", "Average", "Good", "Excellent"],
-                experience,
-                setExperience
-              )}
-            </div>
+              {["Poor", "Fair", "Average", "Good", "Excellent"].map(x => (
+                <label className="option" key={x}>
+                  <input
+                    type="radio"
+                    name="experience"
+                    value={x}
+                    required
+                    checked={experience === x}
+                    onChange={() => setExperience(x)}
+                  />
+                  {x}
+                </label>
+              ))}
+            </section>
 
-            <div className="question">
+            <section>
               <h3>2. How was our product quality?</h3>
-              {radioOptions(
-                "quality",
-                [
-                  "Excellent quality",
-                  "Fresh and delicious",
-                  "Good quality",
-                  "Needs improvement",
-                ],
-                quality,
-                setQuality
-              )}
-            </div>
+              {[
+                "Excellent quality",
+                "Fresh and delicious",
+                "Good quality",
+                "Needs improvement"
+              ].map(x => (
+                <label className="option" key={x}>
+                  <input
+                    type="radio"
+                    name="quality"
+                    required
+                    checked={quality === x}
+                    onChange={() => setQuality(x)}
+                  />
+                  {x}
+                </label>
+              ))}
+            </section>
 
-            <div className="question">
+            <section>
               <h3>3. How was our customer service?</h3>
-              {radioOptions(
-                "service",
-                [
-                  "Very friendly and helpful",
-                  "Good service",
-                  "Average service",
-                  "Needs improvement",
-                ],
-                service,
-                setService
-              )}
-            </div>
+              {[
+                "Very friendly and helpful",
+                "Good service",
+                "Average service",
+                "Needs improvement"
+              ].map(x => (
+                <label className="option" key={x}>
+                  <input
+                    type="radio"
+                    name="service"
+                    required
+                    checked={service === x}
+                    onChange={() => setService(x)}
+                  />
+                  {x}
+                </label>
+              ))}
+            </section>
 
-            <div className="question">
+            <section>
               <h3>4. How was your store experience?</h3>
-              <div className="options">
-                {checkboxOptions.map((option) => (
-                  <label className="option" key={option}>
-                    <input
-                      type="checkbox"
-                      checked={store.includes(option)}
-                      onChange={() => toggleStore(option)}
-                    />
-                    <span>{option}</span>
-                  </label>
-                ))}
-              </div>
-            </div>
+              {storeOptions.map(x => (
+                <label className="option" key={x}>
+                  <input
+                    type="checkbox"
+                    checked={store.includes(x)}
+                    onChange={() => toggleStore(x)}
+                  />
+                  {x}
+                </label>
+              ))}
+            </section>
 
-            <div className="question">
-              <h3>5. Any suggestions for us?</h3>
+            <section>
+              <h3>5. Any suggestions?</h3>
               <textarea
                 value={suggestions}
-                onChange={(e) => setSuggestions(e.target.value)}
-                placeholder="Share your suggestions (optional)..."
+                onChange={e => setSuggestions(e.target.value)}
+                placeholder="Share your thoughts (optional)"
               />
-            </div>
+            </section>
 
-            <button className="submit-button" type="submit">
-              Submit Feedback
+            <button className="primary" type="submit">
+              Generate My Review
             </button>
+
           </form>
-        ) : (
-          <div className="success">
-            <div className="success-icon">✓</div>
-            <h2>Thank You!</h2>
-            <p>Your feedback has been received in this demo.</p>
-            <p className="review-text">
-              Would you also like to share your honest
-              experience on Google?
+        )}
+
+        {step === 2 && (
+          <div className="review-screen">
+            <h2>Your Review</h2>
+            <p>
+              Here is a suggested message based on your
+              answers. Please edit it to reflect your
+              actual experience.
             </p>
 
-            <button
-              className="google-button"
-              onClick={openGoogleReview}
-            >
+            <textarea
+              className="review-box"
+              value={review}
+              onChange={e => setReview(e.target.value)}
+            />
+
+            <button className="primary" onClick={copyReview}>
+              {copied ? "Review Copied ✓" : "Copy Review"}
+            </button>
+
+            <button className="google" onClick={openGoogle}>
               Continue to Google Reviews
+            </button>
+
+            <button
+              className="back"
+              onClick={() => {
+                setStep(1);
+                setCopied(false);
+              }}
+            >
+              Edit Feedback
             </button>
           </div>
         )}
@@ -185,75 +205,65 @@ export default function Feedback() {
           <br />
           Customer Experience Platform
         </footer>
-      </section>
+
+      </div>
 
       <style jsx>{`
-        * {
-          box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         .page {
           min-height: 100vh;
           background: #f3f6fb;
-          padding: 24px 16px;
-          display: flex;
-          justify-content: center;
-          align-items: flex-start;
+          padding: 25px 14px;
           font-family: Arial, sans-serif;
           color: #243447;
         }
 
-        .feedback-card {
-          width: 100%;
+        .card {
           max-width: 520px;
+          margin: auto;
           background: white;
-          padding: 30px;
           border-radius: 18px;
-          box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+          padding: 28px;
+          box-shadow: 0 5px 25px #00000010;
         }
 
-        .header {
+        header {
           text-align: center;
           margin-bottom: 30px;
         }
 
         .logo {
           color: #1266a5;
-          font-size: 27px;
+          font-size: 28px;
           font-weight: 800;
-          margin-bottom: 18px;
+          margin-bottom: 16px;
         }
 
-        h1 {
-          font-size: 23px;
-          margin-bottom: 10px;
+        h1 { font-size: 23px; }
+
+        header p {
+          color: #718096;
+          margin-top: 10px;
         }
 
-        .header p {
-          color: #687789;
-          font-size: 14px;
-        }
+        section { margin-bottom: 27px; }
 
-        .question {
-          margin-bottom: 26px;
-        }
-
-        .question h3 {
+        h3 {
           font-size: 16px;
           margin-bottom: 13px;
         }
 
         .option {
           display: flex;
-          align-items: center;
           gap: 10px;
+          align-items: center;
           padding: 13px;
           border: 1px solid #dce3ec;
           border-radius: 9px;
-          margin-bottom: 9px;
+          margin-bottom: 8px;
           cursor: pointer;
           font-size: 14px;
-          transition: 0.2s;
         }
 
         .option:has(input:checked) {
@@ -261,89 +271,66 @@ export default function Feedback() {
           border-color: #1675b9;
         }
 
-        input {
-          accent-color: #1266a5;
-        }
+        input { accent-color: #1266a5; }
 
         textarea {
           width: 100%;
-          min-height: 100px;
+          min-height: 95px;
           padding: 13px;
           border: 1px solid #dce3ec;
           border-radius: 9px;
-          font-family: inherit;
+          font: inherit;
           resize: vertical;
-          font-size: 14px;
         }
 
         button {
           width: 100%;
+          padding: 15px;
           border: none;
           border-radius: 9px;
-          padding: 15px;
           font-size: 15px;
           font-weight: bold;
           cursor: pointer;
+          margin-top: 12px;
         }
 
-        .submit-button {
+        .primary {
           background: #1266a5;
           color: white;
         }
 
-        .google-button {
+        .google {
           background: #188038;
           color: white;
-          margin-top: 20px;
         }
 
-        .success {
-          text-align: center;
-          padding: 25px 0;
+        .back {
+          background: #edf1f5;
+          color: #243447;
         }
 
-        .success-icon {
-          background: #e5f4e9;
-          color: #188038;
-          border-radius: 50%;
-          width: 65px;
-          height: 65px;
-          display: grid;
-          place-items: center;
-          margin: 0 auto 20px;
-          font-size: 32px;
-        }
-
-        .success h2 {
-          color: #188038;
+        .review-screen h2 {
           margin-bottom: 12px;
         }
 
-        .success p {
+        .review-screen p {
           color: #687789;
           line-height: 1.6;
+          margin-bottom: 16px;
         }
 
-        .review-text {
-          margin-top: 20px;
-        }
+        .review-box { min-height: 160px; }
 
         footer {
-          text-align: center;
           margin-top: 28px;
-          font-size: 12px;
+          text-align: center;
           color: #8995a3;
+          font-size: 12px;
           line-height: 1.8;
         }
 
-        @media (max-width: 480px) {
-          .feedback-card {
-            padding: 22px 18px;
-          }
-
-          h1 {
-            font-size: 21px;
-          }
+        @media(max-width:480px) {
+          .card { padding: 21px 17px; }
         }
       `}</style>
     </main>
