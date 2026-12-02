@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 
-const GOOGLE_REVIEW_URL = "PASTE_BAKERY_GOOGLE_REVIEW_LINK";
+const GOOGLE_REVIEW_URL = "PASTE_BUSINESS_GOOGLE_REVIEW_LINK_HERE";
 
 export default function FeedbackPage() {
   const [experience, setExperience] = useState("");
@@ -11,8 +11,11 @@ export default function FeedbackPage() {
   const [service, setService] = useState("");
   const [store, setStore] = useState<string[]>([]);
   const [suggestions, setSuggestions] = useState("");
-  const [review, setReview] = useState("");
+
   const [step, setStep] = useState(1);
+  const [reviews, setReviews] = useState<string[]>([]);
+  const [selectedReview, setSelectedReview] = useState("");
+  const [customReview, setCustomReview] = useState("");
   const [copied, setCopied] = useState(false);
 
   const storeOptions = [
@@ -31,33 +34,82 @@ export default function FeedbackPage() {
     );
   };
 
-  const generateReview = () => {
-    const parts = [
+  // Generate five different review suggestions
+  const generateReviews = () => {
+    const details = [
       experience && `My overall experience was ${experience.toLowerCase()}.`,
       quality && `The product quality was ${quality.toLowerCase()}.`,
       service && `The customer service was ${service.toLowerCase()}.`,
-      store.length > 0 && `I particularly noticed ${store.join(", ").toLowerCase()}.`,
+      store.length > 0 &&
+        `Regarding the store, ${store.join(", ").toLowerCase()}.`,
       suggestions.trim()
     ].filter(Boolean);
 
-    setReview(parts.join(" "));
+    const content = details.join(" ");
+
+    const generated = [
+      `My experience at this bakery: ${content}`,
+
+      `I visited this bakery recently. ${content}`,
+
+      `Sharing my feedback about this bakery. ${content}`,
+
+      `Here's my experience as a customer. ${content}`,
+
+      `My honest review of this visit: ${content}`
+    ];
+
+    setReviews(generated);
+    setSelectedReview("");
+    setCustomReview("");
+    setCopied(false);
     setStep(2);
   };
 
-  const copyReview = async () => {
-    await navigator.clipboard.writeText(review);
-    setCopied(true);
+  // Customer chooses one of the five suggestions
+  const chooseReview = (review: string) => {
+    setSelectedReview(review);
+    setCustomReview(review);
+    setCopied(false);
+    setStep(3);
   };
 
-  const openGoogle = () => {
+  // Copy the selected review
+  const copyReview = async () => {
+    try {
+      await navigator.clipboard.writeText(customReview);
+      setCopied(true);
+    } catch {
+      alert("Please select and copy the review manually.");
+    }
+  };
+
+  // Open the actual business Google review page
+  const openGoogleReview = () => {
     if (
       !GOOGLE_REVIEW_URL.startsWith("https://")
     ) {
-      alert("https://www.google.com/search?q=srinikamarketingagency&oq=srinikamarketingagency&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQABjvBTIHCAIQABjvBTIKCAMQABiABBiiBDIKCAQQABiABBiiBDIHCAUQABjvBTIGCAYQRRg8MgYIBxBFGDzSAQg2MDgxajBqN6gCALACAA&sourceid=chrome&source=chrome.ob&ie=UTF-8#lrd=0x3bcb9972202cd375:0x4c2aba44cb8de640,3,,,,");
+      alert("Please configure the business Google Review URL.");
       return;
     }
 
-    window.open(GOOGLE_REVIEW_URL, "_blank", "noopener,noreferrer");
+    window.open(
+      GOOGLE_REVIEW_URL,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
+  const resetFeedback = () => {
+    setStep(1);
+    setExperience("");
+    setQuality("");
+    setService("");
+    setStore([]);
+    setSuggestions("");
+    setReviews([]);
+    setSelectedReview("");
+    setCustomReview("");
   };
 
   return (
@@ -67,23 +119,33 @@ export default function FeedbackPage() {
         <header>
           <div className="logo">DataGenius</div>
           <h1>We Value Your Feedback!</h1>
-          <p>Help us improve your experience.</p>
+          <p>Your experience matters to us.</p>
         </header>
 
+        {/* STEP 1: QUESTIONS */}
+
         {step === 1 && (
-          <form onSubmit={e => {
-            e.preventDefault();
-            generateReview();
-          }}>
+          <form
+            onSubmit={e => {
+              e.preventDefault();
+              generateReviews();
+            }}
+          >
 
             <section>
               <h3>1. How was your overall experience?</h3>
-              {["Poor", "Fair", "Average", "Good", "Excellent"].map(x => (
+
+              {[
+                "Poor",
+                "Fair",
+                "Average",
+                "Good",
+                "Excellent"
+              ].map(x => (
                 <label className="option" key={x}>
                   <input
                     type="radio"
                     name="experience"
-                    value={x}
                     required
                     checked={experience === x}
                     onChange={() => setExperience(x)}
@@ -95,6 +157,7 @@ export default function FeedbackPage() {
 
             <section>
               <h3>2. How was our product quality?</h3>
+
               {[
                 "Excellent quality",
                 "Fresh and delicious",
@@ -116,6 +179,7 @@ export default function FeedbackPage() {
 
             <section>
               <h3>3. How was our customer service?</h3>
+
               {[
                 "Very friendly and helpful",
                 "Good service",
@@ -137,6 +201,7 @@ export default function FeedbackPage() {
 
             <section>
               <h3>4. How was your store experience?</h3>
+
               {storeOptions.map(x => (
                 <label className="option" key={x}>
                   <input
@@ -150,53 +215,122 @@ export default function FeedbackPage() {
             </section>
 
             <section>
-              <h3>5. Any suggestions?</h3>
+              <h3>5. Any additional comments?</h3>
+
               <textarea
                 value={suggestions}
-                onChange={e => setSuggestions(e.target.value)}
-                placeholder="Share your thoughts (optional)"
+                onChange={e =>
+                  setSuggestions(e.target.value)
+                }
+                placeholder="Share your experience..."
               />
             </section>
 
             <button className="primary" type="submit">
-              Generate My Review
+              Generate 5 Review Suggestions
             </button>
 
           </form>
         )}
 
+        {/* STEP 2: FIVE GENERATED REVIEW OPTIONS */}
+
         {step === 2 && (
-          <div className="review-screen">
-            <h2>Your Review</h2>
+          <div className="generated">
+
+            <h2>Choose Your Review</h2>
+
             <p>
-              Here is a suggested message based on your
-              answers. Please edit it to reflect your
-              actual experience.
+              We have generated five versions based on
+              your answers. Select the one that best
+              reflects your actual experience.
+            </p>
+
+            <div className="review-list">
+
+              {reviews.map((review, index) => (
+                <button
+                  key={index}
+                  className="review-option"
+                  onClick={() => chooseReview(review)}
+                >
+                  <span className="review-number">
+                    Review {index + 1}
+                  </span>
+
+                  <span className="review-content">
+                    {review}
+                  </span>
+
+                  <span className="select-label">
+                    Select this review →
+                  </span>
+                </button>
+              ))}
+
+            </div>
+
+            <button
+              className="back"
+              onClick={() => setStep(1)}
+            >
+              Edit Answers
+            </button>
+
+          </div>
+        )}
+
+        {/* STEP 3: SELECTED REVIEW */}
+
+        {step === 3 && (
+          <div className="final-review">
+
+            <div className="success-icon">✓</div>
+
+            <h2>Your Review Is Ready!</h2>
+
+            <p>
+              You selected Review {
+                reviews.indexOf(selectedReview) + 1
+              }. You can edit it before publishing.
             </p>
 
             <textarea
               className="review-box"
-              value={review}
-              onChange={e => setReview(e.target.value)}
+              value={customReview}
+              onChange={e => {
+                setCustomReview(e.target.value);
+                setCopied(false);
+              }}
             />
 
-            <button className="primary" onClick={copyReview}>
-              {copied ? "Review Copied ✓" : "Copy Review"}
+            <button
+              className="copy-button"
+              onClick={copyReview}
+            >
+              {copied ? "✓ Review Copied" : "Copy Review"}
             </button>
 
-            <button className="google" onClick={openGoogle}>
+            <button
+              className="google-button"
+              onClick={openGoogleReview}
+            >
               Continue to Google Reviews
             </button>
 
             <button
               className="back"
-              onClick={() => {
-                setStep(1);
-                setCopied(false);
-              }}
+              onClick={() => setStep(2)}
             >
-              Edit Feedback
+              Choose Another Review
             </button>
+
+            <p className="note">
+              Google will open the business review page.
+              Paste your review, make any changes you want,
+              and personally publish it.
+            </p>
+
           </div>
         )}
 
@@ -209,7 +343,9 @@ export default function FeedbackPage() {
       </div>
 
       <style jsx>{`
-        * { box-sizing: border-box; }
+        * {
+          box-sizing: border-box;
+        }
 
         .page {
           min-height: 100vh;
@@ -220,7 +356,7 @@ export default function FeedbackPage() {
         }
 
         .card {
-          max-width: 520px;
+          max-width: 540px;
           margin: auto;
           background: white;
           border-radius: 18px;
@@ -240,14 +376,19 @@ export default function FeedbackPage() {
           margin-bottom: 16px;
         }
 
-        h1 { font-size: 23px; }
+        h1 {
+          font-size: 23px;
+        }
 
-        header p {
+        header p, .generated p, .final-review p {
           color: #718096;
+          line-height: 1.6;
           margin-top: 10px;
         }
 
-        section { margin-bottom: 27px; }
+        section {
+          margin-bottom: 27px;
+        }
 
         h3 {
           font-size: 16px;
@@ -271,11 +412,13 @@ export default function FeedbackPage() {
           border-color: #1675b9;
         }
 
-        input { accent-color: #1266a5; }
+        input {
+          accent-color: #1266a5;
+        }
 
         textarea {
           width: 100%;
-          min-height: 95px;
+          min-height: 100px;
           padding: 13px;
           border: 1px solid #dce3ec;
           border-radius: 9px;
@@ -299,7 +442,76 @@ export default function FeedbackPage() {
           color: white;
         }
 
-        .google {
+        .review-list {
+          margin-top: 22px;
+        }
+
+        .review-option {
+          display: block;
+          text-align: left;
+          background: #f8fafc;
+          border: 1px solid #dce3ec;
+          padding: 17px;
+          margin-bottom: 13px;
+          color: #243447;
+          transition: .2s;
+        }
+
+        .review-option:hover {
+          border-color: #1266a5;
+          background: #eaf4fc;
+        }
+
+        .review-number {
+          display: block;
+          color: #1266a5;
+          font-size: 12px;
+          margin-bottom: 10px;
+        }
+
+        .review-content {
+          display: block;
+          font-weight: normal;
+          line-height: 1.6;
+        }
+
+        .select-label {
+          display: block;
+          text-align: right;
+          color: #1266a5;
+          font-size: 12px;
+          margin-top: 12px;
+        }
+
+        .final-review {
+          text-align: center;
+          padding: 15px 0;
+        }
+
+        .success-icon {
+          background: #e5f4e9;
+          color: #188038;
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          display: grid;
+          place-items: center;
+          margin: auto auto 18px;
+          font-size: 30px;
+        }
+
+        .review-box {
+          min-height: 155px;
+          margin-top: 20px;
+          text-align: left;
+        }
+
+        .copy-button {
+          background: #1266a5;
+          color: white;
+        }
+
+        .google-button {
           background: #188038;
           color: white;
         }
@@ -309,28 +521,23 @@ export default function FeedbackPage() {
           color: #243447;
         }
 
-        .review-screen h2 {
-          margin-bottom: 12px;
+        .note {
+          font-size: 12px;
+          margin-top: 18px;
         }
-
-        .review-screen p {
-          color: #687789;
-          line-height: 1.6;
-          margin-bottom: 16px;
-        }
-
-        .review-box { min-height: 160px; }
 
         footer {
-          margin-top: 28px;
           text-align: center;
+          margin-top: 28px;
           color: #8995a3;
           font-size: 12px;
           line-height: 1.8;
         }
 
         @media(max-width:480px) {
-          .card { padding: 21px 17px; }
+          .card {
+            padding: 21px 17px;
+          }
         }
       `}</style>
     </main>
