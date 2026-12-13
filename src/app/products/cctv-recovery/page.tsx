@@ -1,121 +1,159 @@
 import Link from 'next/link';
-import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'CCTV Recovery — Recover DVR/NVR Footage | DataGenius',
-  description: 'Recover surveillance footage from dead DVR/NVR systems. Supports Hikvision, Dahua, CP Plus, Swann, and more. India\'s only affordable CCTV recovery tool.',
-  openGraph: {
-    title: 'CCTV Footage Recovery — DataGenius',
-    description: 'Recover surveillance footage from dead or damaged DVR/NVR systems.',
-    url: 'https://datagenius.in/products/cctv-recovery',
-    siteName: 'DataGenius',
-    type: 'website',
-  },
+export const metadata = {
+  title: 'CCTV Data Recovery Tool — DataGenius',
+  description: 'Recover lost or corrupted surveillance footage from Hikvision, Dahua, CP Plus, and 50+ DVR/NVR brands. Professional CCTV data recovery tool for labs and investigators.',
 };
 
-const supportedSystems = [
-  'Hikvision DVR/NVR', 'Dahua DVR/NVR', 'CP Plus', 'Swann', 'Q-See', 'Uniview (UNV)',
-  'Reolink', 'Annke', 'Lorex', 'Samsung Wisenet', 'Bosch', 'Axis',
-  'Vivotek', 'Amcrest', 'Hanwha', 'Pelco',
-];
-
-const useCases = [
-  { icon: '🔍', title: 'Crime Scene Investigation', desc: 'Law enforcement and security professionals recovering critical footage from damaged or overwritten DVRs after incidents.' },
-  { icon: '🏢', title: 'Business Incidents', desc: 'Recovering footage of theft, accidents, or HR incidents from DVRs that malfunctioned at critical moments.' },
-  { icon: '🏠', title: 'Home Security', desc: 'Recovering home surveillance footage after a break-in when the DVR itself was damaged or stolen.' },
-  { icon: '⚠️', title: 'Disaster Recovery', desc: 'Recovering CCTV data after floods, fires, or power surges that damaged the recording equipment.' },
+const specs = [
+  ['Supported Brands', 'Hikvision, Dahua, CP Plus, Bosch, Hanwha, Samsung, Reolink, Uniview, TVT, Provision, XM, Annke & 40+ more'],
+  ['Video Formats', 'H.264, H.265, MJPEG, MP4, AVI — including proprietary DVR containers'],
+  ['Storage Support', '500MB – 20TB HDD/SSD, RAID arrays (RAID 0/5/6/10), NAS volumes'],
+  ['File System', 'EXT2/3/4, XFS, NTFS, proprietary DVR filesystems'],
+  ['Recovery Modes', 'Raw sector scan, partition recovery, partial frame reconstruction, overwritten data recovery'],
+  ['OS Support', 'Windows 10/11 (64-bit), Windows Server 2016/2019/2022'],
+  ['Interface', 'USB 2.0/3.0, SATA (via adapter), eSATA'],
+  ['Output Formats', 'MP4, AVI, MKV, AVI, evidence-chain PDF report'],
+  ['License', 'Single-PC or Lab-wide floating license'],
 ];
 
 export default function CCTVRecoveryPage() {
   return (
     <div>
-      <section className="hero-mesh-bg py-24 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/20 rounded-full px-4 py-2 mb-6">
-            <span className="text-red-400 text-sm font-semibold">📹 CCTV Module Add-on</span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Recover Surveillance Footage from{' '}
-            <span className="gradient-text">Dead DVR/NVR Systems</span>
-          </h1>
-          <p className="text-xl text-slate-400 mb-10 max-w-2xl mx-auto">
-            The only affordable tool that understands proprietary CCTV file systems. Recover Hikvision, Dahua, CP Plus footage when standard recovery tools fail.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/pricing" className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white font-semibold text-lg px-8 py-4 rounded-full transition-all">
-              Get CCTV Module — ₹2,999
-            </Link>
-            <Link href="/contact" className="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/40 text-white font-semibold text-lg px-8 py-4 rounded-full transition-all hover:bg-white/5">
-              Talk to an Expert
-            </Link>
+      {/* Hero */}
+      <section className="bg-dark-navy" style={{ paddingTop: '7rem', paddingBottom: '5rem' }}>
+        <div className="container-xl">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3 mb-6">
+              <span className="badge badge-blue">Recovery Tool</span>
+              <span className="badge badge-green">Most Popular</span>
+            </div>
+            <h1 className="display-1 text-white mb-5">
+              CCTV Data Recovery Tool
+            </h1>
+            <p className="lead mb-8" style={{ color: '#94A3B8' }}>
+              Recover lost, deleted, or corrupted surveillance footage from any DVR, NVR, or IP camera storage. Supporting 50+ brands including Hikvision, Dahua, and CP Plus with a 96% average recovery rate.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/contact" className="btn btn-primary btn-lg">Request a Demo</Link>
+              <Link href="/contact" className="btn btn-ghost btn-lg">Get Pricing</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Why CCTV is different */}
-      <section className="py-24 max-w-4xl mx-auto px-4 sm:px-6">
-        <h2 className="text-3xl font-bold text-white text-center mb-4">Why CCTV Recovery Is Different</h2>
-        <div className="glass-card rounded-2xl p-8 mt-8">
-          <p className="text-slate-300 leading-relaxed mb-4">
-            Standard data recovery tools fail on CCTV drives because DVR/NVR systems use <strong className="text-white">proprietary file systems</strong> — not the standard NTFS or FAT32 that consumer tools understand.
-          </p>
-          <p className="text-slate-300 leading-relaxed mb-4">
-            Hikvision uses the <strong className="text-white">HIKFS file system</strong>. Dahua uses a custom format. CP Plus and others have their own proprietary storage structures. These systems are intentionally undocumented to protect intellectual property.
-          </p>
-          <p className="text-slate-300 leading-relaxed mb-4">
-            DataGenius CCTV Module includes reverse-engineered decoders for 16+ major CCTV brands. It can read the proprietary file system, reconstruct the recording timeline, and export footage to standard MP4/AVI format that plays in any media player.
-          </p>
-          <p className="text-slate-300 leading-relaxed">
-            Professional forensic labs charge ₹15,000–₹50,000 for this service. Our tool puts the same capability in your hands for ₹2,999 as an add-on to DataGenius Data Recovery.
-          </p>
+      {/* Key Stats */}
+      <div className="trust-bar">
+        <div className="container-xl">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {[
+              { val: '96%',   label: 'Average Recovery Rate' },
+              { val: '50+',   label: 'DVR Brands Supported' },
+              { val: '20TB',  label: 'Max Storage Size' },
+              { val: '10min', label: 'Avg. Scan Time (500GB)' },
+            ].map(s => (
+              <div key={s.label}>
+                <div className="text-3xl font-black text-white mb-1">{s.val}</div>
+                <div className="text-sm font-medium" style={{ color: '#94A3B8' }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Features */}
+      <section className="section-pad">
+        <div className="container-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <div>
+              <span className="badge badge-blue mb-4">Core Features</span>
+              <h2 className="display-2 mb-6" style={{ color: '#0F172A' }}>
+                Industry-Leading Recovery Engine
+              </h2>
+              <p className="lead mb-8">
+                DataGenius CCTV Recovery uses patent-pending algorithms to parse and reconstruct proprietary DVR file containers — even when the filesystem is fully overwritten.
+              </p>
+              <div className="space-y-5">
+                {[
+                  { title: 'Proprietary Format Parser', desc: 'Deep knowledge of 50+ DVR brand file containers. Handles H.264 and H.265 streams with custom GOP structures, timestamps, and metadata.' },
+                  { title: 'Partial Frame Reconstruction', desc: 'Rebuilds incomplete video segments from partial sector data, maximizing viewable footage even from severely damaged drives.' },
+                  { title: 'RAID Array Support', desc: 'Full RAID 0, 5, 6, and 10 reconstruction. Compatible with multi-drive NVR and NAS units from leading manufacturers.' },
+                  { title: 'Evidence-Chain Reporting', desc: 'Generate forensically sound reports with MD5/SHA-256 hashes, timestamps, and chain-of-custody documentation for legal proceedings.' },
+                  { title: 'Write Blocker Integration', desc: 'Works natively with all major hardware write blockers. Preserves original drive integrity throughout the recovery process.' },
+                ].map(f => (
+                  <div key={f.title} className="flex gap-4">
+                    <div className="icon-box flex-shrink-0">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 13l4 4L19 7"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div className="font-semibold mb-1" style={{ color: '#0F172A' }}>{f.title}</div>
+                      <div className="text-sm leading-relaxed" style={{ color: '#475569' }}>{f.desc}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="card p-7 mb-6">
+                <h3 className="font-bold text-lg mb-5" style={{ color: '#0F172A' }}>Supported DVR/NVR Brands</h3>
+                <div className="flex flex-wrap gap-2">
+                  {['Hikvision','Dahua','CP Plus','Bosch','Hanwha','Samsung','Reolink','Uniview','TVT','Provision','XM Technology','Annke','Zosi','Amcrest','Lorex','Swann','Wisenet','Milesight','IndigoVision','Vivotek'].map(b => (
+                    <span key={b} className="tag">{b}</span>
+                  ))}
+                  <span className="tag">+30 more</span>
+                </div>
+              </div>
+              <div className="card p-7">
+                <h3 className="font-bold text-lg mb-5" style={{ color: '#0F172A' }}>Use Cases</h3>
+                <div className="space-y-3">
+                  {[
+                    { emoji: '🕵️', title: 'Criminal Investigations', desc: 'Recover deleted surveillance footage as court-admissible evidence.' },
+                    { emoji: '🏢', title: 'Corporate Incidents', desc: 'Retrieve footage from failed DVRs after workplace incidents.' },
+                    { emoji: '🔬', title: 'Recovery Labs', desc: 'High-volume client jobs with batch processing support.' },
+                    { emoji: '🛡️', title: 'Insurance Claims', desc: 'Reconstruct accident or theft footage for claim validation.' },
+                  ].map(u => (
+                    <div key={u.title} className="flex items-start gap-3 p-3 rounded-xl" style={{ background: '#F8FAFC' }}>
+                      <span className="text-xl">{u.emoji}</span>
+                      <div>
+                        <div className="text-sm font-semibold" style={{ color: '#0F172A' }}>{u.title}</div>
+                        <div className="text-xs mt-0.5" style={{ color: '#64748B' }}>{u.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Supported Systems */}
-      <section className="bg-surface-card border-y border-surface-border py-24">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <h2 className="text-3xl font-bold text-white text-center mb-4">Supported CCTV Systems</h2>
-          <p className="text-slate-400 text-center mb-12">16+ major brands supported with dedicated recovery engines</p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {supportedSystems.map((s) => (
-              <div key={s} className="glass-card rounded-xl px-4 py-3 text-center text-sm text-slate-300 hover:text-white transition-colors">
-                {s}
+      {/* Specs */}
+      <section className="section-pad bg-section-alt">
+        <div className="container-xl max-w-4xl">
+          <div className="text-center mb-10">
+            <h2 className="display-3 mb-3" style={{ color: '#0F172A' }}>Technical Specifications</h2>
+          </div>
+          <div className="card overflow-hidden p-0">
+            {specs.map(([label, value], i) => (
+              <div key={label} className="spec-row" style={{ background: i % 2 === 1 ? '#F8FAFC' : '#fff' }}>
+                <div className="spec-label">{label}</div>
+                <div className="spec-value">{value}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Use Cases */}
-      <section className="py-24 max-w-5xl mx-auto px-4 sm:px-6">
-        <h2 className="text-3xl font-bold text-white text-center mb-12">Common Use Cases</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {useCases.map((uc) => (
-            <div key={uc.title} className="glass-card rounded-2xl p-6 flex gap-4">
-              <span className="text-3xl flex-shrink-0">{uc.icon}</span>
-              <div>
-                <h3 className="text-lg font-semibold text-white mb-2">{uc.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{uc.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Pricing CTA */}
-      <section className="bg-gradient-to-r from-primary/30 to-accent/20 border-y border-surface-border py-20">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">CCTV Recovery Module</h2>
-          <div className="text-5xl font-bold gradient-text mb-4">₹2,999</div>
-          <p className="text-slate-400 mb-2">One-time purchase • Add-on to DataGenius Data Recovery</p>
-          <p className="text-slate-500 text-sm mb-8">Requires DataGenius Data Recovery Pro (₹2,999) — or get the bundle for ₹4,999</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/pricing" className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-dark text-white font-semibold text-lg px-8 py-4 rounded-full transition-all">
-              Buy CCTV Module — ₹2,999
-            </Link>
-            <Link href="/pricing" className="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/40 text-white font-semibold text-lg px-8 py-4 rounded-full transition-all hover:bg-white/5">
-              View Bundle Pricing
-            </Link>
+      {/* CTA */}
+      <section className="section-pad" style={{ background: 'linear-gradient(135deg,#1E40AF,#2563EB)' }}>
+        <div className="container-xl text-center">
+          <h2 className="display-2 text-white mb-4">Ready to Recover Surveillance Footage?</h2>
+          <p className="text-lg mb-8" style={{ color: 'rgba(255,255,255,.75)' }}>Request a live demo or get a quote for your lab.</p>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Link href="/contact" className="btn btn-ghost btn-lg">Request Demo</Link>
+            <Link href="/contact" className="btn btn-lg" style={{ background: '#fff', color: '#1E40AF', borderRadius: '9999px' }}>Get Pricing</Link>
           </div>
         </div>
       </section>

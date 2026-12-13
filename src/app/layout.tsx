@@ -4,12 +4,12 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'DataGenius — Recovery · Storage · Preservation · Continuity',
-  description: 'DataGenius helps individuals, families, professionals, and businesses recover, preserve, protect, and maintain their valuable data. Trusted data continuity experts in Hyderabad.',
-  keywords: 'data recovery, home cloud, data preservation, backup, hard drive recovery, NAS setup, digital preservation, RAID recovery, data continuity, Hyderabad',
+  title: 'DataGenius — Professional Data Recovery Tools & Accessories',
+  description: 'DataGenius manufactures professional data recovery tools for CCTV/DVR, SSD/NVMe, and IoT devices. Trusted by recovery labs and forensic investigators worldwide.',
+  keywords: 'CCTV data recovery, SSD recovery tool, IoT data recovery, USB to SATA adapter, ROM programmer, data recovery hardware, DVR recovery software',
   openGraph: {
-    title: 'DataGenius — Your Data. Safe, Recoverable, and Future-Ready.',
-    description: 'From failed hard drives to home cloud setup and long-term digital preservation, DataGenius is your complete data continuity partner.',
+    title: 'DataGenius — Professional Data Recovery Tools',
+    description: 'CCTV, SSD & IoT data recovery tools for professionals. Accessories: USB to SATA, ROM Programmer.',
     url: 'https://datagenius.in',
     siteName: 'DataGenius',
     type: 'website',
